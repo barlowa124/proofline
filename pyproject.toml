@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proofline"
+version = "0.1.0"
+description = "Hash-bound certificates for finite-state security claims"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+proofline = "proofline.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["proofline*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

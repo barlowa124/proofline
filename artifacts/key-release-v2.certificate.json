@@ -1,0 +1,152 @@
+{
+  "certificate_hash": "cdcec97934ecef850b0d3824424e046dcf41ccfb395073bc9bf428306e990980",
+  "chain": [
+    {
+      "index": 0,
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "record": {
+        "check": "model_sha256",
+        "value": "5381770655b373b5843495f8859bda1f479684d634462b85c100b30df4f481e2"
+      },
+      "record_hash": "775e370db6880dd79bb29da84a9d9d11e99e50b0c07af7c7abb9bdc4aa8e28c3"
+    },
+    {
+      "index": 1,
+      "previous": "775e370db6880dd79bb29da84a9d9d11e99e50b0c07af7c7abb9bdc4aa8e28c3",
+      "record": {
+        "check": "result_sha256",
+        "value": "aef83a5544363a2503d6bde70eb2133c21793f26a9e261fedcf9bdb090ccb7ac"
+      },
+      "record_hash": "b3ec119075284cd0e26d7e6a65000e0c3349f4e3e3307fe03071a14dd1e00dd9"
+    },
+    {
+      "index": 2,
+      "previous": "b3ec119075284cd0e26d7e6a65000e0c3349f4e3e3307fe03071a14dd1e00dd9",
+      "record": {
+        "check": "reachable_state_count",
+        "value": 5
+      },
+      "record_hash": "b39098b8b929ddfd4382ce191e530eed043ac141484b7a09e4d78f065241def2"
+    },
+    {
+      "index": 3,
+      "previous": "b39098b8b929ddfd4382ce191e530eed043ac141484b7a09e4d78f065241def2",
+      "record": {
+        "check": "status",
+        "value": "verified"
+      },
+      "record_hash": "f468111bb58a2ebe176db8e0f73b7fcc9bdeefdf8aeee79f311a3147ccfd8e4b"
+    }
+  ],
+  "checks": [
+    {
+      "check": "model_sha256",
+      "value": "5381770655b373b5843495f8859bda1f479684d634462b85c100b30df4f481e2"
+    },
+    {
+      "check": "result_sha256",
+      "value": "aef83a5544363a2503d6bde70eb2133c21793f26a9e261fedcf9bdb090ccb7ac"
+    },
+    {
+      "check": "reachable_state_count",
+      "value": 5
+    },
+    {
+      "check": "status",
+      "value": "verified"
+    }
+  ],
+  "model": {
+    "initial": "start",
+    "invariants": [
+      {
+        "fact": "key_released",
+        "id": "key-release-requires-mfa",
+        "requires": "mfa",
+        "type": "requires"
+      },
+      {
+        "fact": "locked",
+        "id": "locked-not-authenticated",
+        "other": "key_released",
+        "type": "mutex"
+      }
+    ],
+    "name": "key-release-v2",
+    "states": {
+      "locked": [
+        "locked"
+      ],
+      "password_auth": [
+        "authenticated"
+      ],
+      "released_strong": [
+        "authenticated",
+        "key_released",
+        "mfa"
+      ],
+      "start": [],
+      "strong_auth": [
+        "authenticated",
+        "mfa"
+      ]
+    },
+    "transitions": [
+      {
+        "from": "start",
+        "name": "password_ok",
+        "to": "password_auth"
+      },
+      {
+        "from": "password_auth",
+        "name": "mfa_ok",
+        "to": "strong_auth"
+      },
+      {
+        "from": "strong_auth",
+        "name": "release_with_mfa",
+        "to": "released_strong"
+      },
+      {
+        "from": "password_auth",
+        "name": "too_many_failures",
+        "to": "locked"
+      }
+    ]
+  },
+  "result": {
+    "declared_state_count": 5,
+    "failed_invariants": [],
+    "invariant_count": 2,
+    "invariants": [
+      {
+        "id": "key-release-requires-mfa",
+        "status": "pass",
+        "triggered": true,
+        "type": "requires",
+        "vacuously_true": false,
+        "violation": null
+      },
+      {
+        "id": "locked-not-authenticated",
+        "status": "pass",
+        "triggered": false,
+        "type": "mutex",
+        "vacuously_true": true,
+        "violation": null
+      }
+    ],
+    "model": "key-release-v2",
+    "reachable_state_count": 5,
+    "status": "verified",
+    "transition_count": 4,
+    "unreachable_states": [],
+    "vacuously_true_invariants": [
+      "locked-not-authenticated"
+    ]
+  },
+  "schema_version": "proofline.certificate.v1",
+  "semantics": "finite-state reachability over the embedded abstraction",
+  "tool": "proofline",
+  "tool_version": "0.1.0"
+}

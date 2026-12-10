@@ -1,0 +1,22 @@
+{
+  "claims": [
+    {
+      "id": "release-order",
+      "text": "The release controller never releases key material before MFA succeeds.",
+      "scope": "implementation-model",
+      "evidence": "finite-state model check of the release controller invariant"
+    },
+    {
+      "id": "parser-memory",
+      "text": "The parser does not expose memory corruption under malformed input.",
+      "scope": "implementation",
+      "evidence": "fuzz corpus plus sanitizer runtime test"
+    },
+    {
+      "id": "custody",
+      "text": "Operators cannot copy signing keys outside the approved custody workflow.",
+      "scope": "deployment",
+      "evidence": "operator procedure, configuration review, and incident response controls"
+    }
+  ]
+}

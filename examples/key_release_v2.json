@@ -1,0 +1,21 @@
+{
+  "name": "key-release-v2",
+  "initial": "start",
+  "states": {
+    "start": [],
+    "password_auth": ["authenticated"],
+    "strong_auth": ["authenticated", "mfa"],
+    "released_strong": ["authenticated", "mfa", "key_released"],
+    "locked": ["locked"]
+  },
+  "transitions": [
+    {"name": "password_ok", "from": "start", "to": "password_auth"},
+    {"name": "mfa_ok", "from": "password_auth", "to": "strong_auth"},
+    {"name": "release_with_mfa", "from": "strong_auth", "to": "released_strong"},
+    {"name": "too_many_failures", "from": "password_auth", "to": "locked"}
+  ],
+  "invariants": [
+    {"id": "key-release-requires-mfa", "type": "requires", "fact": "key_released", "requires": "mfa"},
+    {"id": "locked-not-authenticated", "type": "mutex", "fact": "locked", "other": "key_released"}
+  ]
+}

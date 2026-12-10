@@ -1,0 +1,8 @@
+{
+  "certificate_hash": "3593ca4021506aad195a9d79b045a333dce3a288e6b362c6fc2b38ce4035850d",
+  "mismatches": [],
+  "reachable_state_count": 6,
+  "status": "violation",
+  "valid": true,
+  "verification": "recomputed from embedded model"
+}

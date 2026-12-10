@@ -1,0 +1,34 @@
+{
+  "claim_count": 3,
+  "claims": [
+    {
+      "certificateable": true,
+      "claim": "The release controller never releases key material before MFA succeeds.",
+      "classification": "machine-checkable",
+      "id": "release-order",
+      "reason": "the claim is bounded by an explicit machine-checkable artifact",
+      "scope": "implementation-model"
+    },
+    {
+      "certificateable": false,
+      "claim": "The parser does not expose memory corruption under malformed input.",
+      "classification": "dynamic-evidence-required",
+      "id": "parser-memory",
+      "reason": "the claim depends on runtime behavior or empirical testing",
+      "scope": "implementation"
+    },
+    {
+      "certificateable": false,
+      "claim": "Operators cannot copy signing keys outside the approved custody workflow.",
+      "classification": "operational-evidence-required",
+      "id": "custody",
+      "reason": "the claim depends on deployment, user behavior, or operating procedure",
+      "scope": "deployment"
+    }
+  ],
+  "counts": {
+    "dynamic-evidence-required": 1,
+    "machine-checkable": 1,
+    "operational-evidence-required": 1
+  }
+}
